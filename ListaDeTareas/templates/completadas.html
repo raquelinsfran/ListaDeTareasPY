@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Tareas Completadas{% endblock %}
+{% block content %}
+<h1>✅ Tareas Completadas</h1>
+
+{% if tareas %}
+<table>
+  <thead>
+    <tr><th>ID</th><th>Título</th><th>Descripción</th><th>Estado</th><th>Acción</th></tr>
+  </thead>
+  <tbody>
+    {% for t in tareas %}
+    <tr class="done">
+      <td>{{ t.id }}</td>
+      <td>{{ t.titulo }}</td>
+      <td>{{ t.descripcion }}</td>
+      <td><span class="pill ok">Completada</span></td>
+      <td>
+        <form method="post" action="/tareas/{{ t.id }}/toggle">
+          <input type="hidden" name="next" value="/tareas/completadas">
+          <button class="btn outline small" type="submit">Marcar como pendiente 🔄</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">No hay tareas completadas todavía.</p>
+{% endif %}
+{% endblock %}

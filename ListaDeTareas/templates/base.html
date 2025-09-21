@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>{% block title %}Tareas Pendientes{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/style.css?v=1">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><img src="/static/logo.png" alt="Logo" class="logo"> Tareas</a>
+      <nav class="nav">
+        <a href="/">Inicio</a>
+        <a href="/tareas">Lista</a>
+        <a href="/tareas/completadas">Completadas</a>
+        <a href="/tareas/nueva">Nueva Tarea</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container card">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <small>Lista de Tareas con FastAPI + SQLAlchemy · Raquel Insfran</small>
+    </div>
+  </footer>
+</body>
+</html>

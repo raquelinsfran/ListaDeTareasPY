@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Lista de Tareas{% endblock %}
+{% block content %}
+<h1>📋 Lista de Tareas</h1>
+
+<h2>Pendientes</h2>
+{% if pendientes %}
+<table>
+  <thead>
+    <tr><th>ID</th><th>Título</th><th>Descripción</th><th>Estado</th><th>Acción</th></tr>
+  </thead>
+  <tbody>
+    {% for t in pendientes %}
+    <tr>
+      <td>{{ t.id }}</td>
+      <td>{{ t.titulo }}</td>
+      <td>{{ t.descripcion }}</td>
+      <td><span class="pill">Pendiente</span></td>
+      <td>
+        <form method="post" action="/tareas/{{ t.id }}/toggle">
+          <input type="hidden" name="next" value="/tareas">
+          <button class="btn small" type="submit">Marcar como hecha ✅</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">No hay tareas pendientes.</p>
+{% endif %}
+
+<h2 class="mt-2">Completadas</h2>
+{% if completadas %}
+<table>
+  <thead>
+    <tr><th>ID</th><th>Título</th><th>Descripción</th><th>Estado</th><th>Acción</th></tr>
+  </thead>
+  <tbody>
+    {% for t in completadas %}
+    <tr class="done">  <!-- CSS: resaltado en verde -->
+      <td>{{ t.id }}</td>
+      <td>{{ t.titulo }}</td>
+      <td>{{ t.descripcion }}</td>
+      <td><span class="pill ok">Completada</span></td>
+      <td>
+        <form method="post" action="/tareas/{{ t.id }}/toggle">
+          <input type="hidden" name="next" value="/tareas">
+          <button class="btn outline small" type="submit">Marcar como pendiente 🔄</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="muted">No hay tareas completadas.</p>
+{% endif %}
+{% endblock %}

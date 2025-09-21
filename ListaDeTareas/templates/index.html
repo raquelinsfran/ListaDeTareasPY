@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+<h1>📝 Lista de Tareas</h1>
+<p class="lead">Usá el menú para navegar por el sistema.</p>
+
+<ul class="links">
+  <li><a class="link" href="/tareas">📋 Ver lista (pendientes y completadas)</a></li>
+  <li><a class="link" href="/tareas/completadas">✅ Solo completadas</a></li>
+  <li><a class="link" href="/tareas/nueva">➕ Agregar nueva tarea</a></li>
+</ul>
+{% endblock %}
